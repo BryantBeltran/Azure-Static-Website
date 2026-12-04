@@ -207,7 +207,9 @@ gh variable set AZURE_STORAGE_ACCOUNT -R "$REPO" -b "$SA"
 2. **Public site ≠ public storage.** The website and blob endpoints are secured separately.
 3. **Identity beats keys.** OIDC + least-privilege RBAC means nothing to leak.
 
-
-
 ---
+
+## Live Site 🌐
+
+ **[stlab01bryantbeltran.z13.web.core.windows.net](https://stlab01bryantbeltran.z13.web.core.windows.net/)**
 
