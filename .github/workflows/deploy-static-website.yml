@@ -1,0 +1,100 @@
+name: Deploy Azure Blob Static Website
+
+# Runs on every push to main that changes the site, or manually from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy-static-website.yml"
+  workflow_dispatch:
+
+# Least privilege for the GITHUB_TOKEN.
+# id-token: write lets the job request an OIDC token to sign in to Azure (no stored secrets).
+permissions:
+  id-token: write
+  contents: read
+
+# Never run two deployments at the same time.
+concurrency:
+  group: deploy-static-website
+  cancel-in-progress: false
+
+env:
+  SITE_DIR: site
+  STORAGE_ACCOUNT: ${{ vars.AZURE_STORAGE_ACCOUNT }}
+
+jobs:
+  deploy:
+    name: Deploy site to $web
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate site content
+        run: |
+          test -f "$SITE_DIR/index.html" || { echo "::error::$SITE_DIR/index.html is missing"; exit 1; }
+          test -f "$SITE_DIR/404.html"   || { echo "::error::$SITE_DIR/404.html is missing"; exit 1; }
+          test -n "$STORAGE_ACCOUNT"     || { echo "::error::Repository variable AZURE_STORAGE_ACCOUNT is not set"; exit 1; }
+          echo "Files to publish:"; ls -la "$SITE_DIR"
+
+      - name: Sign in to Azure (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Upload site to $web container
+        run: |
+          az storage blob upload-batch \
+            --account-name "$STORAGE_ACCOUNT" \
+            --destination '$web' \
+            --source "$SITE_DIR" \
+            --overwrite \
+            --auth-mode login \
+            --output table
+
+      - name: Smoke test live site
+        run: |
+          URL=$(az storage account show --name "$STORAGE_ACCOUNT" --query "primaryEndpoints.web" -o tsv)
+          echo "Site URL: $URL"
+
+          # Home page must return 200 and the expected content.
+          for i in 1 2 3 4 5; do
+            STATUS=$(curl -s -o page.html -w "%{http_code}" "$URL")
+            [ "$STATUS" = "200" ] && grep -q "Bryant Beltran" page.html && break
+            echo "Attempt $i: HTTP $STATUS, retrying in 5s..."; sleep 5
+          done
+          [ "$STATUS" = "200" ] || { echo "::error::Home page returned HTTP $STATUS"; exit 1; }
+          grep -q "Bryant Beltran" page.html || { echo "::error::Home page content check failed"; exit 1; }
+
+          # Stylesheet must load and be served as CSS (browsers ignore it otherwise).
+          CSS_TYPE=$(curl -s -o /dev/null -w "%{http_code} %{content_type}" "${URL}styles.css")
+          echo "styles.css: $CSS_TYPE"
+          case "$CSS_TYPE" in
+            "200 text/css"*) ;;
+            *) echo "::error::styles.css check failed: $CSS_TYPE"; exit 1 ;;
+          esac
+
+          # Missing pages must return 404 (custom error document).
+          NF=$(curl -s -o /dev/null -w "%{http_code}" "${URL}smoke-test-does-not-exist")
+          [ "$NF" = "404" ] || { echo "::error::Expected 404 for missing page, got $NF"; exit 1; }
+
+          {
+            echo "##  Deployment succeeded ✅"
+            echo ""
+            echo "| Check | Result |"
+            echo "|---|---|"
+            echo "| Storage account | \`$STORAGE_ACCOUNT\` |"
+            echo "| Home page | HTTP 200, content verified |"
+            echo "| Error page | HTTP 404 |"
+            echo "| Live URL | $URL |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Sign out of Azure
+        if: always()
+        run: az logout || true

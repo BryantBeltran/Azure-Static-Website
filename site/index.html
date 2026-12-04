@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bryant Beltran | Software & Cloud</title>
+    <meta name="description" content="Bryant Beltran is a computer science student at BYU–Idaho building mobile apps, secure backends, and cloud infrastructure on Azure.">
+    <meta name="theme-color" content="#080808">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar">
+        <div class="inner">
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="#top">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Get in touch</a></li>
+                </ul>
+            </nav>
+            <ul class="social" aria-label="Profiles">
+                <li><a href="https://www.linkedin.com/in/bryant-beltran-848032164" rel="noopener">LinkedIn</a></li>
+                <li><a href="https://github.com/BryantBeltran" rel="noopener">GitHub</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="container" id="top" aria-labelledby="hero-title">
+            <div class="hero">
+                <div>
+                    <h1 id="hero-title">Bryant Beltran</h1>
+                    <p class="lede">I build software that helps people, from Android apps and secure backends to the cloud that runs them.</p>
+                    <ul class="facts">
+                        <li>CS student, BYU–Idaho</li>
+                        <li>Los Angeles, CA</li>
+                        <li>English and Spanish</li>
+                    </ul>
+                    <a class="button primary large" href="#projects">See my projects <img src="images/chevron.svg" alt="" width="6" height="10"></a>
+                </div>
+            
+                <div class="portrait" aria-hidden="true">
+                    <img src="images/bryant.jpg" alt="Bryant Beltran">
+                </div>
+            </div>
+
+            <div class="tools">
+                <h2>Tools I work with</h2>
+                <ul>
+                    <li>Azure</li>
+                    <li>GitHub Actions</li>
+                    <li>Firebase</li>
+                    <li>Flutter</li>
+                    <li>Kotlin</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="container section" aria-labelledby="route-title">
+            <div class="section-head">
+                <h2 id="route-title">How this page reached you</h2>
+                <p>This site is a cloud lab. Every visit follows these four steps.</p>
+            </div>
+            <ol class="route">
+                <li><strong>Your browser</strong><span>Requests the page</span></li>
+                <li><strong>HTTPS</strong><span>Encrypted with TLS 1.2+</span></li>
+                <li><strong>Azure Storage</strong><span>Static website endpoint, East US</span></li>
+                <li><strong><code>$web/index.html</code></strong><span>Deployed by GitHub Actions</span></li>
+            </ol>
+        </section>
+
+        <section class="container section" id="about" aria-labelledby="about-title">
+            <div class="section-head">
+                <h2 id="about-title">About me</h2>
+            </div>
+            <div class="about-grid">
+                <div>
+                    <p>I'm a computer science student at Brigham Young University–Idaho, based in Los Angeles and fluent in English and Spanish. I'm drawn to technology that benefits society, and I want to build software that makes everyday life easier for the people who use it.</p>
+                    <p>I started with C# and Python in the classroom, writing small games and console tools. Then I moved into mobile development, building an Android event planner in Kotlin and a cross-platform Flutter app with a Firebase backend. That project pulled me toward the parts users never see: sign-in, permissions, audit logs, and where API keys live.</p>
+                    <p>That curiosity led me to the cloud. This site is one of my labs: a static website on Azure Blob Storage, deployed by a GitHub Actions pipeline that signs in with short-lived OIDC tokens instead of stored passwords. I'm looking for an internship or entry-level role where I can keep building secure, useful software.</p>
+                </div>
+                <div>
+                    <h3>Languages</h3>
+                    <ul>
+                        <li>C#, Python, Kotlin, Dart, JavaScript</li>
+                        <li>HTML and CSS</li>
+                    </ul>
+                    <h3>Platforms and tools</h3>
+                    <ul>
+                        <li>Azure Storage, Entra ID, GitHub Actions</li>
+                        <li>Firebase, Google Cloud Secret Manager</li>
+                        <li>Flutter, Android Studio, Jetpack Compose</li>
+                        <li>Git, Visual Studio, VS Code</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="container section" id="projects" aria-labelledby="projects-title">
+            <div class="section-head">
+                <h2 id="projects-title">Projects</h2>
+                <p>Apps and cloud work from my GitHub, newest first.</p>
+            </div>
+
+            <article class="card featured">
+                <h3>Scheduling and Stakeholder Management System</h3>
+                <p>A Flutter app for planning events and keeping every stakeholder informed, with a Firebase backend that syncs in real time.</p>
+                <ul>
+                    <li>Email, Google, and Apple sign-in with email verification</li>
+                    <li>Permission-based access control for each action</li>
+                    <li>Audit log of every action in the system</li>
+                    <li>Push notifications through Firebase Cloud Messaging</li>
+                    <li>API keys kept in Google Cloud Secret Manager</li>
+                    <li>Separate dev, staging, and production environments</li>
+                </ul>
+                <ul class="stack" aria-label="Technologies">
+                    <li>Dart</li><li>Flutter</li><li>Firebase</li><li>Cloud Functions</li><li>Google Maps API</li>
+                </ul>
+                <a class="button primary" href="https://github.com/BryantBeltran/Scheduling-and-Stakeholder-Management-System">View the code <img src="images/chevron.svg" alt="" width="6" height="10"></a>
+            </article>
+
+            <ul class="project-grid">
+                <li class="card">
+                    <h3>Azure Static Website</h3>
+                    <p>This site. Hosted on Azure Blob Storage with HTTPS-only access, and deployed by a GitHub Actions pipeline that uses OIDC and least-privilege roles instead of stored secrets.</p>
+                    <ul class="stack" aria-label="Technologies"><li>Azure</li><li>GitHub Actions</li><li>HTML</li><li>CSS</li></ul>
+                    <a class="button" href="https://github.com/BryantBeltran/Azure-Static-Website">View code <img src="images/chevron.svg" alt="" width="6" height="10"></a>
+                </li>
+                <li class="card">
+                    <h3>College Event Planner</h3>
+                    <p>An Android app that helps students find and add college events, with login, saved sessions, and a REST API connection.</p>
+                    <ul class="stack" aria-label="Technologies"><li>Kotlin</li><li>Java</li><li>Retrofit</li><li>Jetpack Compose</li></ul>
+                    <a class="button" href="https://github.com/BryantBeltran/CollegeSocial">View code <img src="images/chevron.svg" alt="" width="6" height="10"></a>
+                </li>
+                <li class="card">
+                    <h3>Universal Dictionary</h3>
+                    <p>A team project building a multilingual dictionary to support language learners around the world.</p>
+                    <ul class="stack" aria-label="Technologies"><li>Team project</li><li>Multilingual</li></ul>
+                    <a class="button" href="https://github.com/che1748/Team9-dictionary">View code <img src="images/chevron.svg" alt="" width="6" height="10"></a>
+                </li>
+                <li class="card">
+                    <h3>Greed</h3>
+                    <p>A C# game where the player gathers as many falling gems as possible, for as long as they want to keep playing.</p>
+                    <ul class="stack" aria-label="Technologies"><li>C#</li><li>Object-oriented design</li></ul>
+                    <a class="button" href="https://github.com/BryantBeltran/cse210-04">View code <img src="images/chevron.svg" alt="" width="6" height="10"></a>
+                </li>
+            </ul>
+
+            <p class="more">More on <a href="https://github.com/BryantBeltran">github.com/BryantBeltran</a></p>
+        </section>
+
+        <section class="container section contact" id="contact" aria-labelledby="contact-title">
+            <div class="section-head">
+                <h2 id="contact-title">Get in touch</h2>
+                <p>I'm looking for internships and entry-level roles in software engineering and cloud. The best way to reach me is LinkedIn.</p>
+            </div>
+            <ul class="actions">
+                <li><a class="button primary" href="https://www.linkedin.com/in/bryant-beltran-848032164" rel="noopener">Message me on LinkedIn <img src="images/chevron.svg" alt="" width="6" height="10"></a></li>
+                <li><a class="button" href="https://github.com/BryantBeltran" rel="noopener">See my GitHub <img src="images/chevron.svg" alt="" width="6" height="10"></a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Built by Bryant Beltran. Hosted on Azure Blob Storage, deployed by GitHub Actions.</p>
+    </footer>
+</body>
+</html>

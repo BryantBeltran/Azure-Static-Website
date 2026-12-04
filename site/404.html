@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page not found | Bryant Beltran</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#080808">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+    <!--
+      Styles are inlined on purpose. Azure serves this page at whatever path was requested
+      (e.g. /a/b/c), so a relative "styles.css" would break, and a root "/styles.css" breaks
+      when the file is opened locally. These rules mirror the matching sections of styles.css;
+      keep them in sync if the tokens change.
+    -->
+    <style>
+        :root {
+            --bg: #080808;
+            --surface: #1b1b1b;
+            --border: #484848;
+            --text: #ffffff;
+            --text-muted: #9c9c9c;
+            --green: #3f8e00;
+            --green-edge: #62ba1b;
+            --green-glow: rgba(63, 142, 0, 0.5);
+            --green-glow-soft: rgba(63, 142, 0, 0.3);
+            --font-display: "Raleway", "Segoe UI", system-ui, sans-serif;
+            --font-body: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+            --page: 1110px;
+            --content: 920px;
+            --gutter: 16px;
+            --radius-sm: 4px;
+            --radius-lg: 8px;
+            color-scheme: dark;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 24px;
+            letter-spacing: 0.01em;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--text);
+            font-family: var(--font-display);
+            font-weight: 800;
+            line-height: 1.15;
+            text-wrap: balance;
+        }
+
+        p { margin: 0 0 1em; }
+        a { color: var(--text); text-underline-offset: 0.25em; }
+        a:hover { color: var(--green-edge); }
+        :focus-visible { outline: 2px solid var(--green-edge); outline-offset: 3px; border-radius: var(--radius-sm); }
+        code { font-family: var(--font-body); color: var(--text); }
+
+        .skip-link {
+            position: absolute;
+            left: var(--gutter);
+            top: -4rem;
+            z-index: 20;
+            padding: 0.5rem 1rem;
+            background: var(--green);
+            color: var(--text);
+            border-radius: var(--radius-sm);
+        }
+        .skip-link:focus { top: 1rem; }
+
+        .container { width: min(var(--content), 100% - 2 * var(--gutter)); margin-inline: auto; }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            width: min(var(--page), 100%);
+            margin-inline: auto;
+            background: var(--surface);
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        }
+        .topbar .inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            min-height: 70px;
+            width: min(var(--content), 100% - 2 * var(--gutter));
+            margin-inline: auto;
+        }
+        .topbar ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px clamp(20px, 5vw, 70px);
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .topbar a { color: var(--text-muted); text-decoration: none; }
+        .topbar a:hover { color: var(--text); }
+        .topbar .social { gap: 20px; }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px 24px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 14px;
+            line-height: 18px;
+            text-decoration: none;
+            transition: box-shadow 160ms ease, transform 160ms ease;
+        }
+        .button svg { width: 5.893px; height: 10px; }
+        .button.primary {
+            background: var(--green);
+            border-color: var(--green-edge);
+            box-shadow: 0 8px 15px var(--green-glow-soft);
+        }
+        .button.primary:hover {
+            color: var(--text);
+            box-shadow: 0 8px 22px var(--green-glow);
+            transform: translateY(-1px);
+        }
+        .button.large { padding: 21px 64px; font-size: 16px; box-shadow: 0 8px 15px var(--green-glow); }
+
+        .not-found {
+            min-height: calc(100vh - 140px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 16px;
+        }
+        .not-found h1 { font-size: clamp(36px, 6vw, 44px); }
+        .not-found p { max-width: 492px; margin: 0 0 14px; }
+
+        .footer {
+            display: grid;
+            place-items: center;
+            min-height: 70px;
+            padding: 16px var(--gutter);
+            background: var(--surface);
+            text-align: center;
+        }
+        .footer p { margin: 0; }
+
+        @media (max-width: 640px) {
+            .topbar .social { display: none; }
+            .topbar ul { gap: 4px 20px; }
+            .button.large { width: 100%; padding-inline: 24px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .button { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar">
+        <div class="inner">
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/#about">About</a></li>
+                    <li><a href="/#projects">Projects</a></li>
+                    <li><a href="/#contact">Get in touch</a></li>
+                </ul>
+            </nav>
+            <ul class="social" aria-label="Profiles">
+                <li><a href="https://www.linkedin.com/in/bryant-beltran-848032164" rel="noopener">LinkedIn</a></li>
+                <li><a href="https://github.com/BryantBeltran" rel="noopener">GitHub</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main id="main" class="container not-found">
+        <h1>Page not found</h1>
+        <p>There's no file at this address in the <code>$web</code> container. Check the URL, or go back to the home page.</p>
+        <a class="button primary large" href="/">Go to the home page
+            <svg viewBox="0 0 5.89286 10" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5.63335 4.37364L1.51379 0.259206C1.16776 -0.086402 0.605566 -0.086402 0.259528 0.259206C-0.0865095 0.604814 -0.0865095 1.16631 0.259528 1.51191L3.75196 5L0.259528 8.4881C-0.0865095 8.8337 -0.0865095 9.3952 0.259528 9.7408C0.432545 9.91361 0.65957 10 0.886652 10C1.11373 10 1.34078 9.9136 1.51378 9.7408L5.63333 5.62637C5.97937 5.28076 5.97937 4.71927 5.63333 4.37366L5.63335 4.37364Z"/></svg>
+        </a>
+    </main>
+
+    <footer class="footer">
+        <p>Built by Bryant Beltran. Hosted on Azure Blob Storage, deployed by GitHub Actions.</p>
+    </footer>
+</body>
+</html>
