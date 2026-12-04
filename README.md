@@ -144,7 +144,15 @@ sequenceDiagram
 
 ### One-time setup
 
-Run in [Azure Cloud Shell](https://shell.azure.com) (Bash) with the [GitHub CLI](https://cli.github.com/) signed in:
+Run everything in [Azure Cloud Shell](https://shell.azure.com) (Bash). Nothing needs to be added by hand in GitHub; the script saves the secrets for you.
+
+**a. Sign in to GitHub** (the [GitHub CLI](https://cli.github.com/) is preinstalled in Cloud Shell). Choose GitHub.com → HTTPS → Login with a web browser:
+
+```bash
+gh auth login
+```
+
+**b. Create the identity and save the secrets.** Replace `RG` and `SA` with your names:
 
 ```bash
 RG="{add your resource group name here}"
@@ -152,6 +160,7 @@ SA="{add your storage account name here}"
 REPO="BryantBeltran/Azure-Static-Website"
 
 SA_ID=$(az storage account show -n "$SA" -g "$RG" --query id -o tsv)
+echo "Storage account: $SA_ID"   # must print /subscriptions/...; if empty, fix RG/SA first
 
 # 1. Create an identity for GitHub
 APP_ID=$(az ad app create --display-name "gh-azure-static-website" --query appId -o tsv)
@@ -175,6 +184,8 @@ gh secret set AZURE_TENANT_ID       -R "$REPO" -b "$(az account show --query ten
 gh secret set AZURE_SUBSCRIPTION_ID -R "$REPO" -b "$(az account show --query id -o tsv)"
 gh variable set AZURE_STORAGE_ACCOUNT -R "$REPO" -b "$SA"
 ```
+
+**c. Deploy.** Wait about 5 minutes for the role assignments to take effect, then go to **Actions → Deploy Azure Blob Static Website → Run workflow**. After that, every push to `main` that changes `site/` deploys automatically.
 
 
 
